@@ -27,8 +27,8 @@ test('image validation preserves draft and allows recovery', async ({ page }) =>
   await expect(page.getByRole('textbox', { name: 'Message' })).toHaveValue('Keep my draft');
   expect(await page.locator('.user-message-container img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
 });
-test('demo is explicit and works without external presentation services', async ({ page }) => {
-  await page.route('https://**/*', route => route.abort());
+test('demo is explicit and works without external presentation services', async ({ page, baseURL }) => {
+  await page.route('https://**/*', route => new URL(route.request().url()).origin === new URL(baseURL).origin && new URL(route.request().url()).pathname !== '/.netlify/scripts/cdp' ? route.continue() : route.abort());
   await page.goto('/');
   await expect(page.getByText('Local chat demo', { exact: false })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Call', exact: true })).toBeDisabled();

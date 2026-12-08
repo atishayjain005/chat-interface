@@ -9,6 +9,8 @@ Repository: atishayjain005/chat-interface. Baseline: 15afacf (January 2024). No 
 | Fake affordances and external icon/font dependencies | Explicit local-demo notice, disabled unavailable controls, local text controls | Honest behavior and offline presentation | Small | Low | Implemented | Static release |
 | Constrained composer and focus visibility | Flexible sizing, dynamic viewport height and visible focus | Usable narrow-screen chat | Small | Low | Implemented | Static release |
 | No regression gate/setup guidance | Chromium CI and operation/release documentation | Reproducible review and future changes | Small | Low | Implemented | No deploy for CI |
-| No configured host; inherited image provenance unknown | Confirm rights and existing free hosting, then verify served flows | Publishable portfolio demo | Small | Medium | Backlog; establish rights before release | Required |
+| Existing Netlify host; inherited image provenance unknown | Confirm rights and existing Netlify free tier, then verify production flows | Publishable portfolio demo | Small | Medium | Backlog; establish rights before release | Required |
 
 Validation: syntax and browser suite before each implementation commit; final fresh install, audit and six browser checks. No backend, storage model or product-direction changes. Real messaging/AI remains out of scope.
+
+Final hosting inspection found the repository homepage and automatic Netlify PR preview. The production URL returned 200 with baseline markup. Preview regression tests use CHAT_TEST_URL; production release still requires image rights and post-merge verification.
