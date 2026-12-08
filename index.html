@@ -15,16 +15,16 @@
 
 <body>
 
-    <div class="chat-container">
+    <main class="chat-container">
         <div class="user-header">
             <div class="user-settings user-icons"><i class="bi bi-gear" style="font-size: 18px;"></i></div>
             <div class="user-dp-name">
-                <img src="./assets/user.png" class="user-dp" />
+                <img src="./assets/user.png" class="user-dp" alt="" />
                 <h2 class="user-name">Luca</h2>
             </div>
             <div class="user-call user-icons"><i class="bi bi-telephone" style="font-size: 18px;"></i></div>
         </div>
-        <div class="chat-output" id="chat-output">
+        <div class="chat-output" id="chat-output" role="log" aria-label="Conversation" aria-live="polite" tabindex="0">
             <div class="initial-message-wrapper">
                 <div class="user-message message initial-user-message">Me! I'll get right to it!</div>
                 <div class="user-message message initial-user-message">
@@ -55,18 +55,18 @@
                 <div class="badge"><i class="bi bi-controller" style="font-size: 18px;"></i>Play a game</div>
                 <div class="badge"><i class="fa-solid fa-info" style="font-size: 14px;"></i>Tell me something</div>
             </div>
-            <div class="chat-input">
+            <form class="chat-input" id="message-form">
                 <input type="file" id="image-input" accept="image/*" style="display: none;"
-                    onchange="handleImageUpload(event)">
-                <button onclick="toggleImageInput()">
+                    >
+                <button type="button" id="attach-button" aria-label="Attach image">
                     <i class="bi bi-file-image" style="color:#000000;font-size:16px;"></i>
                 </button>
-                <input type="text" id="message-input" placeholder="Start typing...">
-                <button onclick="sendMessage()"><i class="fa-solid fa-paper-plane" style="color: #000000;"></i>
+                <input type="text" id="message-input" aria-label="Message" maxlength="4000" placeholder="Start typing..." autocomplete="off">
+                <button type="submit" aria-label="Send message"><i class="fa-solid fa-paper-plane" style="color: #000000;"></i>
                 </button>
-            </div>
+            </form>
         </div>
-    </div>
+    </main>
 
     <script src="script.js"></script>
     <script src="https://kit.fontawesome.com/aaef485466.js" crossorigin="anonymous"></script>

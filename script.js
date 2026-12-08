@@ -162,3 +162,12 @@ function sendTextResponse(userMessage) {
 function getResponse(message) {
     return "I don't know what you're talking about!";
 }
+
+// Native form submission supports keyboard users without duplicate key handlers.
+document.getElementById('message-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    sendMessage();
+    document.getElementById('message-input').focus();
+});
+document.getElementById('attach-button').addEventListener('click', toggleImageInput);
+document.getElementById('image-input').addEventListener('change', handleImageUpload);
