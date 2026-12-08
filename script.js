@@ -3,23 +3,28 @@ function toggleImageInput() {
     imageInput.click();
 }
 
-function handleImageUpload(event) {
-    var file = event.target.files[0];
-
-    if (file) {
-        displayImage(file);
-
-        var messageInput = document.getElementById("message-input");
-        var messageText = messageInput.value.trim();
-
-        if (messageText !== "") {
-            displayTextMessage(messageText);
-            messageInput.value = "";
-        }
-
+async function handleImageUpload(event) {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    const status = document.getElementById('upload-status');
+    if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        status.textContent = 'Choose a PNG, JPEG, WebP or GIF image up to 5 MB.';
+        return;
+    }
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = url;
+    try {
+        await image.decode();
+        if (image.naturalWidth * image.naturalHeight > 25000000) throw new Error('Image too large');
+        displayImage(image, file.name);
+        status.textContent = 'Image added locally. Nothing was uploaded.';
         sendImageResponse();
-
-        event.target.value = "";
+    } catch {
+        status.textContent = 'This image could not be opened. Choose a valid image up to 25 megapixels.';
+    } finally {
+        URL.revokeObjectURL(url);
     }
 }
 
@@ -73,19 +78,14 @@ function displayTextMessage(messageText) {
     chatOutput.scrollTop = chatOutput.scrollHeight;
 }
 
-function displayImage(file) {
-    const chatOutput = document.getElementById("chat-output");
-
-    const messageContainer = document.createElement("div");
-    messageContainer.classList.add("message-container", "user-message-container");
-
-    const imageElement = document.createElement("img");
-    imageElement.classList.add("message", "user-message", "chat-image");
-    imageElement.src = URL.createObjectURL(file);
-
+function displayImage(imageElement, name) {
+    const chatOutput = document.getElementById('chat-output');
+    const messageContainer = document.createElement('div');
+    messageContainer.classList.add('message-container', 'user-message-container');
+    imageElement.classList.add('message', 'user-message', 'chat-image');
+    imageElement.alt = name;
     messageContainer.appendChild(imageElement);
     chatOutput.appendChild(messageContainer);
-
     chatOutput.scrollTop = chatOutput.scrollHeight;
 }
 
@@ -101,7 +101,7 @@ function sendImageResponse() {
 
         var responseMessageElement = document.createElement("div");
         responseMessageElement.classList.add("message", "response-message");
-        responseMessageElement.textContent = "Your image looks great!";
+        responseMessageElement.textContent = "Demo reply: image received locally. No image analysis is performed.";
 
         responseContainer.appendChild(responseMessageElement);
         chatOutput.appendChild(responseContainer);
@@ -160,5 +160,23 @@ function sendTextResponse(userMessage) {
 }
 
 function getResponse(message) {
-    return "I don't know what you're talking about!";
+    return "Demo reply: this is a scripted conversation, not a live person or AI.";
 }
+
+// Native form submission supports keyboard users without duplicate key handlers.
+document.getElementById('message-form').addEventListener('submit', (event) => {
+    event.preventDefault();
+    sendMessage();
+    document.getElementById('message-input').focus();
+});
+document.getElementById('attach-button').addEventListener('click', toggleImageInput);
+document.getElementById('image-input').addEventListener('change', handleImageUpload);
+
+document.querySelectorAll('.badge').forEach((button) => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById('message-input');
+        if (input.value.trim()) return; // Never overwrite an existing draft.
+        input.value = button.textContent;
+        input.focus();
+    });
+});
