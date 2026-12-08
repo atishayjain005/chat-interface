@@ -3,23 +3,28 @@ function toggleImageInput() {
     imageInput.click();
 }
 
-function handleImageUpload(event) {
-    var file = event.target.files[0];
-
-    if (file) {
-        displayImage(file);
-
-        var messageInput = document.getElementById("message-input");
-        var messageText = messageInput.value.trim();
-
-        if (messageText !== "") {
-            displayTextMessage(messageText);
-            messageInput.value = "";
-        }
-
+async function handleImageUpload(event) {
+    const file = event.target.files[0];
+    event.target.value = '';
+    if (!file) return;
+    const status = document.getElementById('upload-status');
+    if (!['image/png', 'image/jpeg', 'image/webp', 'image/gif'].includes(file.type) || file.size > 5 * 1024 * 1024) {
+        status.textContent = 'Choose a PNG, JPEG, WebP or GIF image up to 5 MB.';
+        return;
+    }
+    const url = URL.createObjectURL(file);
+    const image = new Image();
+    image.src = url;
+    try {
+        await image.decode();
+        if (image.naturalWidth * image.naturalHeight > 25000000) throw new Error('Image too large');
+        displayImage(image, file.name);
+        status.textContent = 'Image added locally. Nothing was uploaded.';
         sendImageResponse();
-
-        event.target.value = "";
+    } catch {
+        status.textContent = 'This image could not be opened. Choose a valid image up to 25 megapixels.';
+    } finally {
+        URL.revokeObjectURL(url);
     }
 }
 
@@ -73,19 +78,14 @@ function displayTextMessage(messageText) {
     chatOutput.scrollTop = chatOutput.scrollHeight;
 }
 
-function displayImage(file) {
-    const chatOutput = document.getElementById("chat-output");
-
-    const messageContainer = document.createElement("div");
-    messageContainer.classList.add("message-container", "user-message-container");
-
-    const imageElement = document.createElement("img");
-    imageElement.classList.add("message", "user-message", "chat-image");
-    imageElement.src = URL.createObjectURL(file);
-
+function displayImage(imageElement, name) {
+    const chatOutput = document.getElementById('chat-output');
+    const messageContainer = document.createElement('div');
+    messageContainer.classList.add('message-container', 'user-message-container');
+    imageElement.classList.add('message', 'user-message', 'chat-image');
+    imageElement.alt = name;
     messageContainer.appendChild(imageElement);
     chatOutput.appendChild(messageContainer);
-
     chatOutput.scrollTop = chatOutput.scrollHeight;
 }
 

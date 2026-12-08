@@ -50,13 +50,14 @@
             </div>
         </div>
         <div class="chat-input-container">
+            <p id="upload-status" role="status"></p>
             <div class="badges-container">
                 <div class="badge"><i class="bi bi-headset" style="font-size: 18px;"></i>Tell me a joke</div>
                 <div class="badge"><i class="bi bi-controller" style="font-size: 18px;"></i>Play a game</div>
                 <div class="badge"><i class="fa-solid fa-info" style="font-size: 14px;"></i>Tell me something</div>
             </div>
             <form class="chat-input" id="message-form">
-                <input type="file" id="image-input" accept="image/*" style="display: none;"
+                <input type="file" id="image-input" accept="image/png,image/jpeg,image/webp,image/gif" style="display: none;"
                     >
                 <button type="button" id="attach-button" aria-label="Attach image">
                     <i class="bi bi-file-image" style="color:#000000;font-size:16px;"></i>
