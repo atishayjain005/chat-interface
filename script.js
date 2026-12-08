@@ -101,7 +101,7 @@ function sendImageResponse() {
 
         var responseMessageElement = document.createElement("div");
         responseMessageElement.classList.add("message", "response-message");
-        responseMessageElement.textContent = "Your image looks great!";
+        responseMessageElement.textContent = "Demo reply: image received locally. No image analysis is performed.";
 
         responseContainer.appendChild(responseMessageElement);
         chatOutput.appendChild(responseContainer);
@@ -160,7 +160,7 @@ function sendTextResponse(userMessage) {
 }
 
 function getResponse(message) {
-    return "I don't know what you're talking about!";
+    return "Demo reply: this is a scripted conversation, not a live person or AI.";
 }
 
 // Native form submission supports keyboard users without duplicate key handlers.
@@ -171,3 +171,12 @@ document.getElementById('message-form').addEventListener('submit', (event) => {
 });
 document.getElementById('attach-button').addEventListener('click', toggleImageInput);
 document.getElementById('image-input').addEventListener('change', handleImageUpload);
+
+document.querySelectorAll('.badge').forEach((button) => {
+    button.addEventListener('click', () => {
+        const input = document.getElementById('message-input');
+        if (input.value.trim()) return; // Never overwrite an existing draft.
+        input.value = button.textContent;
+        input.focus();
+    });
+});

@@ -27,3 +27,16 @@ test('image validation preserves draft and allows recovery', async ({ page }) =>
   await expect(page.getByRole('textbox', { name: 'Message' })).toHaveValue('Keep my draft');
   expect(await page.locator('.user-message-container img').evaluate(img => img.complete && img.naturalWidth > 0)).toBe(true);
 });
+test('demo is explicit and works without external presentation services', async ({ page }) => {
+  await page.route('https://**/*', route => route.abort());
+  await page.goto('/');
+  await expect(page.getByText('Local chat demo', { exact: false })).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Call', exact: true })).toBeDisabled();
+  await page.getByRole('button', { name: 'Tell me a joke' }).click();
+  const input = page.getByRole('textbox', { name: 'Message' });
+  await expect(input).toHaveValue('Tell me a joke');
+  await page.getByRole('button', { name: 'Play a game' }).click();
+  await expect(input).toHaveValue('Tell me a joke');
+  await page.getByRole('button', { name: 'Send message' }).click();
+  await expect(page.locator('.response-message-container')).toContainText('scripted conversation');
+});

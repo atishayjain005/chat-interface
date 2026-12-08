@@ -277,3 +277,17 @@ button {
     max-width: 400px;
   }
 }
+
+/* Local system fonts keep the demo usable without third-party requests. */
+body, input, button, .chat-output, .small-msg, .initial-message-wrapper p {
+  font-family: system-ui, sans-serif;
+}
+button { color: #222; }
+button:disabled { cursor: not-allowed; color: #666; }
+.demo-notice, #upload-status { margin: 8px 15px; font-size: 13px; color: #444; white-space: normal; }
+#upload-status:empty { display: none; }
+.badge:nth-child(1) { background: #396708; }
+.badge:nth-child(2) { background: #ae2929; }
+.badge:nth-child(3) { background: #2455b2; }
+.small-msg { color: #855400; }
+.initial-message-wrapper p { opacity: 1; color: #555; }
