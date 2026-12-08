@@ -40,3 +40,17 @@ test('demo is explicit and works without external presentation services', async 
   await page.getByRole('button', { name: 'Send message' }).click();
   await expect(page.locator('.response-message-container')).toContainText('scripted conversation');
 });
+for (const width of [320, 768, 1280]) {
+  test(`composer and long messages fit at ${width}px`, async ({ page }) => {
+    await page.setViewportSize({ width, height: 650 });
+    await page.goto('/');
+    const input = page.getByRole('textbox', { name: 'Message' });
+    await input.fill('x'.repeat(4000));
+    await input.press('Enter');
+    await expect(page.getByRole('button', { name: 'Send message' })).toBeInViewport();
+    expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
+    expect(await input.evaluate(el => el.getBoundingClientRect().width)).toBeGreaterThan(100);
+    await expect(page.locator('#chat-output')).toBeInViewport();
+    if (width === 320) await page.screenshot({ path: '/tmp/chat-mobile.png' });
+  });
+}
